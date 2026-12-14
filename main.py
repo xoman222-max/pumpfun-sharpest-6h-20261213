@@ -11,6 +11,15 @@ without risking much: 0.012 SOL probes with a quick scalp exit.
 
 Everything is deterministic: decisions depend only on batch contents, iteration
 is over insertion-ordered dicts / event order, and no clock or randomness is read.
+
+Guardrail notes (replay/v2): a prize needs round trips of >=0.01 SOL on >=20
+coins, max drawdown <=50% and net PnL >0. The probe tier exists for the coin
+count, sized just over the 0.01 SOL bar so a filled probe always counts, and
+it stops once enough coins are done or open so probes never crowd out the main
+tier. Position sizes stay small against the starting balance, which is what
+keeps drawdown far from the 50% line even if several main-tier stops fire in
+a row; the wide main stop avoids being shaken out by ordinary curve noise,
+while the trailing exit lets a graduation runner cover the losers.
 """
 
 import os
